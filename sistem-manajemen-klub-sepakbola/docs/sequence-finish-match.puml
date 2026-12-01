@@ -1,0 +1,33 @@
+@startuml
+title Sequence Diagram - Mengisi Hasil Pertandingan (PUT /api/matches/{id}/result)
+
+actor Client
+participant MatchController
+participant MatchService
+participant MatchRepositoryInterface as Repo
+participant FootballMatch
+participant MatchResult
+
+Client -> MatchController : PUT /api/matches/1/result {goals_for, goals_against}
+MatchController -> MatchService : finish(1, gf, ga)
+MatchService -> Repo : findById(1)
+
+alt tidak ditemukan
+  Repo --> MatchService : null
+  MatchService --> MatchController : throw MatchNotFoundException
+  MatchController --> Client : 404 (JSON)
+else ditemukan
+  Repo --> MatchService : FootballMatch
+  MatchService -> FootballMatch : record(gf, ga)
+  FootballMatch -> MatchResult : new MatchResult(gf, ga)
+  alt skor negatif
+    MatchResult --> MatchService : throw InvalidMatchResultException
+    MatchService --> Client : 422 (JSON)
+  else skor valid
+    MatchService -> Repo : save(match)
+    Repo --> MatchService : FootballMatch
+    MatchService --> MatchController : FootballMatch
+    MatchController --> Client : 200 OK (JSON)
+  end
+end
+@enduml

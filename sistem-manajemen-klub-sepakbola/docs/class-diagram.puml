@@ -1,0 +1,112 @@
+@startuml
+title Class Diagram - Garuda FC Management API
+
+interface Payable {
+  +calculateSalary(): float
+}
+
+enum PlayerPosition {
+  GOALKEEPER
+  DEFENDER
+  MIDFIELDER
+  FORWARD
+  +salaryMultiplier(): float
+  +label(): string
+}
+
+abstract class Person {
+  #name: string
+  #age: int
+  +getName(): string
+  +getAge(): int
+  {abstract} +getRole(): string
+}
+
+class Player {
+  -position: PlayerPosition
+  -shirtNumber: int
+  -baseSalary: float
+  +calculateSalary(): float
+}
+
+class Coach {
+  -yearsExperience: int
+  -baseSalary: float
+  +calculateSalary(): float
+}
+
+class Club {
+  -name: string
+  -maxSquadSize: int
+  +getCoach(): Coach
+}
+
+class FootballMatch {
+  -opponent: string
+  -matchDate: string
+  +record(goalsFor, goalsAgainst)
+  +isFinished(): bool
+}
+
+class MatchResult {
+  -goalsFor: int
+  -goalsAgainst: int
+  +outcome(): string
+}
+
+interface PlayerRepositoryInterface {
+  +all(): array
+  +findById(id): Player
+  +save(player): Player
+  +count(): int
+}
+
+interface MatchRepositoryInterface {
+  +all(): array
+  +findById(id): FootballMatch
+  +save(match): FootballMatch
+}
+
+class EloquentPlayerRepository
+class InMemoryPlayerRepository
+class EloquentMatchRepository
+class InMemoryMatchRepository
+
+class PlayerService {
+  +register(...): Player
+  +get(id): Player
+  +totalPayroll(): float
+}
+
+class MatchService {
+  +schedule(opponent, date): FootballMatch
+  +finish(id, gf, ga): FootballMatch
+}
+
+class PlayerNotFoundException
+class SquadFullException
+class InvalidMatchResultException
+class MatchNotFoundException
+
+Person <|-- Player
+Person <|-- Coach
+Payable <|.. Player
+Payable <|.. Coach
+Player --> PlayerPosition
+Club *-- Coach
+FootballMatch *-- MatchResult : composition
+
+PlayerRepositoryInterface <|.. EloquentPlayerRepository
+PlayerRepositoryInterface <|.. InMemoryPlayerRepository
+MatchRepositoryInterface <|.. EloquentMatchRepository
+MatchRepositoryInterface <|.. InMemoryMatchRepository
+
+PlayerService --> PlayerRepositoryInterface : constructor DI
+PlayerService --> Club
+MatchService --> MatchRepositoryInterface : constructor DI
+
+PlayerService ..> PlayerNotFoundException : throws
+PlayerService ..> SquadFullException : throws
+MatchResult ..> InvalidMatchResultException : throws
+MatchService ..> MatchNotFoundException : throws
+@enduml

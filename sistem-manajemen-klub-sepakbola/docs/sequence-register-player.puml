@@ -1,0 +1,32 @@
+@startuml
+title Sequence Diagram - Mendaftarkan Pemain (POST /api/players)
+
+actor Client
+participant PlayerController
+participant PlayerService
+participant Club
+participant "PlayerRepositoryInterface\n(EloquentPlayerRepository)" as Repo
+database SQLite
+
+Client -> PlayerController : POST /api/players (JSON)
+PlayerController -> PlayerController : validate request
+PlayerController -> PlayerService : register(name, age, position, shirt, salary)
+PlayerService -> Repo : count()
+Repo -> SQLite : SELECT COUNT(*)
+SQLite --> Repo : jumlah pemain
+Repo --> PlayerService : jumlah
+PlayerService -> Club : getMaxSquadSize()
+Club --> PlayerService : 25
+
+alt skuad penuh
+  PlayerService --> PlayerController : throw SquadFullException
+  PlayerController --> Client : 409 Conflict (JSON)
+else masih ada slot
+  PlayerService -> Repo : save(Player)
+  Repo -> SQLite : INSERT player
+  SQLite --> Repo : id baru
+  Repo --> PlayerService : Player (dengan id)
+  PlayerService --> PlayerController : Player
+  PlayerController --> Client : 201 Created (JSON)
+end
+@enduml
