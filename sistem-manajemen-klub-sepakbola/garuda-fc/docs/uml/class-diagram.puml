@@ -1,0 +1,135 @@
+@startuml
+title Class Diagram - Garuda FC Management API
+
+skinparam classAttributeIconSize 0
+
+interface Payable {
+  + calculateSalary(): float
+}
+
+enum PlayerPosition {
+  GOALKEEPER
+  DEFENDER
+  MIDFIELDER
+  FORWARD
+  + salaryMultiplier(): float
+  + label(): string
+}
+
+abstract class Person {
+  # name: string
+  # age: int
+  + getName(): string
+  + getAge(): int
+  + {abstract} getRole(): string
+}
+
+class Player {
+  - id: int
+  - position: PlayerPosition
+  - shirtNumber: int
+  - baseSalary: float
+  + calculateSalary(): float
+  + withId(id): Player
+  + toArray(): array
+}
+
+class Coach {
+  - yearsExperience: int
+  - baseSalary: float
+  + calculateSalary(): float
+  + toArray(): array
+}
+
+class Club {
+  - name: string
+  - maxSquadSize: int
+  + getName(): string
+  + getMaxSquadSize(): int
+  + getCoach(): Coach
+}
+
+class FootballMatch {
+  - id: int
+  - opponent: string
+  - matchDate: string
+  + record(goalsFor, goalsAgainst): void
+  + isFinished(): bool
+  + toArray(): array
+}
+
+class MatchResult {
+  - goalsFor: int
+  - goalsAgainst: int
+  + outcome(): string
+}
+
+interface PlayerRepositoryInterface {
+  + all(): array
+  + findById(id): Player
+  + save(player): Player
+  + count(): int
+}
+
+interface MatchRepositoryInterface {
+  + all(): array
+  + findById(id): FootballMatch
+  + save(match): FootballMatch
+}
+
+class EloquentPlayerRepository
+class InMemoryPlayerRepository
+class EloquentMatchRepository
+class InMemoryMatchRepository
+
+class PlayerService {
+  + list(): array
+  + get(id): Player
+  + register(name, age, position, shirt, salary): Player
+  + totalPayroll(): float
+}
+
+class MatchService {
+  + list(): array
+  + schedule(opponent, date): FootballMatch
+  + finish(id, goalsFor, goalsAgainst): FootballMatch
+}
+
+class PlayerNotFoundException {
+  - playerId: int
+}
+class SquadFullException {
+  - clubName: string
+  - maxSize: int
+}
+class InvalidMatchResultException {
+  - goalsFor: int
+  - goalsAgainst: int
+}
+class MatchNotFoundException {
+  - matchId: int
+}
+
+Person <|-- Player
+Person <|-- Coach
+Payable <|.. Player
+Payable <|.. Coach
+
+Player "many" --> "1" PlayerPosition
+Club "1" *-- "1" Coach
+FootballMatch "1" *-- "0..1" MatchResult : composition
+
+PlayerRepositoryInterface <|.. EloquentPlayerRepository
+PlayerRepositoryInterface <|.. InMemoryPlayerRepository
+MatchRepositoryInterface <|.. EloquentMatchRepository
+MatchRepositoryInterface <|.. InMemoryMatchRepository
+
+PlayerService "1" --> "1" PlayerRepositoryInterface : constructor DI
+PlayerService "1" --> "1" Club
+MatchService "1" --> "1" MatchRepositoryInterface : constructor DI
+
+PlayerService ..> PlayerNotFoundException : throws
+PlayerService ..> SquadFullException : throws
+MatchResult ..> InvalidMatchResultException : throws
+MatchService ..> MatchNotFoundException : throws
+@enduml

@@ -1,0 +1,18 @@
+[
+    {
+        "_id": "c2f2427c-cd17-4b42-ab37-da75e8a6c395",
+        "name": "Local",
+        "default": true,
+        "global": false,
+        "local": false,
+        "sortNum": 10000,
+        "created": "2026-12-08T07:00:00.000Z",
+        "isDeleted": false,
+        "data": [
+            {
+                "name": "baseUrl",
+                "value": "http://127.0.0.1:8000"
+            }
+        ]
+    }
+]

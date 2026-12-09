@@ -1,0 +1,19 @@
+// ERD Garuda FC Management API
+// Cara pakai: buka https://dbdiagram.io , tempel isi file ini, lalu Export -> PNG.
+
+Table players {
+  id integer [pk, increment, not null]
+  name varchar(255) [not null]
+  age tinyint [not null]
+  position varchar(2) [not null, note: 'GK / DF / MF / FW (enum PlayerPosition)']
+  shirt_number tinyint [not null, unique]
+  base_salary bigint [not null]
+}
+
+Table matches {
+  id integer [pk, increment, not null]
+  opponent varchar(255) [not null]
+  match_date date [not null]
+  goals_for tinyint [null, note: 'null = pertandingan belum dimainkan']
+  goals_against tinyint [null]
+}

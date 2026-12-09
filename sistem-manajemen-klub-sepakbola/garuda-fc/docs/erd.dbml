@@ -1,0 +1,44 @@
+// ERD Garuda FC Management API
+// Cara pakai: buka https://dbdiagram.io , tempel isi file ini, lalu Export -> PNG.
+
+Table clubs {
+  id integer [pk, increment, not null]
+  name varchar(255) [not null]
+  max_squad_size tinyint [not null, note: 'batas jumlah pemain (SquadFullException)']
+}
+
+Table coaches {
+  id integer [pk, increment, not null]
+  club_id integer [not null, unique]
+  name varchar(255) [not null]
+  age tinyint [not null]
+  years_experience tinyint [not null]
+  base_salary bigint [not null]
+}
+
+Table players {
+  id integer [pk, increment, not null]
+  club_id integer [not null]
+  name varchar(255) [not null]
+  age tinyint [not null]
+  position varchar(2) [not null, note: 'GK / DF / MF / FW (enum PlayerPosition)']
+  shirt_number tinyint [not null]
+  base_salary bigint [not null]
+
+  indexes {
+    (club_id, shirt_number) [unique]
+  }
+}
+
+Table matches {
+  id integer [pk, increment, not null]
+  club_id integer [not null]
+  opponent varchar(255) [not null]
+  match_date date [not null]
+  goals_for tinyint [null, note: 'null = belum dimainkan']
+  goals_against tinyint [null]
+}
+
+Ref: coaches.club_id - clubs.id
+Ref: players.club_id > clubs.id
+Ref: matches.club_id > clubs.id

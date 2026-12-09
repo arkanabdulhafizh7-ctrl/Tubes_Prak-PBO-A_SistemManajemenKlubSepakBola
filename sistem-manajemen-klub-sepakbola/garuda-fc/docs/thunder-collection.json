@@ -1,0 +1,372 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "Garuda FC API",
+    "collectionId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+    "dateExported": "2026-12-08T07:00:00.000Z",
+    "version": "1.2",
+    "folders": [
+        {
+            "_id": "2bd843ea-9960-4930-b336-20ecf37149a5",
+            "name": "Club",
+            "containerId": "",
+            "created": "2026-12-08T07:00:00.000Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "929c3a1f-e197-4e9c-8d26-5343b6ebdbb0",
+            "name": "Players",
+            "containerId": "",
+            "created": "2026-12-08T07:00:00.000Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "13b75634-a32d-4295-9e5f-3ad645a64b12",
+            "name": "Matches",
+            "containerId": "",
+            "created": "2026-12-08T07:00:00.000Z",
+            "sortNum": 30000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "857a554b-1bf4-486b-8911-41cfddd9f6be",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "2bd843ea-9960-4930-b336-20ecf37149a5",
+            "name": "Info klub",
+            "url": "{{baseUrl}}/api/club",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "2b74eddd-afb3-4233-8d28-95b2b3cf39db",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "929c3a1f-e197-4e9c-8d26-5343b6ebdbb0",
+            "name": "Daftar pemain",
+            "url": "{{baseUrl}}/api/players",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "ff65ef3e-889e-4c59-b28a-8882f969bf48",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "929c3a1f-e197-4e9c-8d26-5343b6ebdbb0",
+            "name": "Detail pemain",
+            "url": "{{baseUrl}}/api/players/1",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "c6a004c8-a232-4711-a07d-c891b8a2a9d2",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "929c3a1f-e197-4e9c-8d26-5343b6ebdbb0",
+            "name": "Detail pemain - tidak ditemukan (404)",
+            "url": "{{baseUrl}}/api/players/999",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "8b1bd58c-6807-49c9-82d0-d24401187fba",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "929c3a1f-e197-4e9c-8d26-5343b6ebdbb0",
+            "name": "Tambah pemain",
+            "url": "{{baseUrl}}/api/players",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n    \"name\": \"Yoga Aditya\",\n    \"age\": 21,\n    \"position\": \"MF\",\n    \"shirt_number\": 20,\n    \"base_salary\": 9000000\n}",
+                "form": []
+            }
+        },
+        {
+            "_id": "26e47876-48c9-4cdb-93a5-692475141e41",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "929c3a1f-e197-4e9c-8d26-5343b6ebdbb0",
+            "name": "Tambah pemain - validasi gagal (422)",
+            "url": "{{baseUrl}}/api/players",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "422"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n    \"name\": \"Pemain Salah\",\n    \"age\": 21,\n    \"position\": \"XX\",\n    \"shirt_number\": 21,\n    \"base_salary\": 9000000\n}",
+                "form": []
+            }
+        },
+        {
+            "_id": "cdcbe979-14b8-474d-969c-1a64391fe4a9",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "13b75634-a32d-4295-9e5f-3ad645a64b12",
+            "name": "Daftar pertandingan",
+            "url": "{{baseUrl}}/api/matches",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "7992c15f-b040-41e4-8e21-9cf46d041a1f",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "13b75634-a32d-4295-9e5f-3ad645a64b12",
+            "name": "Jadwalkan pertandingan",
+            "url": "{{baseUrl}}/api/matches",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n    \"opponent\": \"Satria Muda FC\",\n    \"match_date\": \"2026-12-27\"\n}",
+                "form": []
+            }
+        },
+        {
+            "_id": "24bd7ef2-85db-4563-a6c9-b3ca650c2117",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "13b75634-a32d-4295-9e5f-3ad645a64b12",
+            "name": "Isi hasil pertandingan",
+            "url": "{{baseUrl}}/api/matches/3/result",
+            "method": "PUT",
+            "sortNum": 90000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n    \"goals_for\": 3,\n    \"goals_against\": 1\n}",
+                "form": []
+            }
+        },
+        {
+            "_id": "a084b69a-17fb-40a5-9b2c-d1363d479a84",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "13b75634-a32d-4295-9e5f-3ad645a64b12",
+            "name": "Isi hasil - skor negatif (422)",
+            "url": "{{baseUrl}}/api/matches/3/result",
+            "method": "PUT",
+            "sortNum": 100000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "422"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n    \"goals_for\": -1,\n    \"goals_against\": 2\n}",
+                "form": []
+            }
+        },
+        {
+            "_id": "90e6ee77-363d-4ccf-9d94-76be5f3bc3c3",
+            "colId": "613cd8a5-913e-4575-ac2b-8d0e171ea3dc",
+            "containerId": "13b75634-a32d-4295-9e5f-3ad645a64b12",
+            "name": "Isi hasil - match tidak ditemukan (404)",
+            "url": "{{baseUrl}}/api/matches/999/result",
+            "method": "PUT",
+            "sortNum": 110000,
+            "created": "2026-12-08T07:00:00.000Z",
+            "modified": "2026-12-08T07:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n    \"goals_for\": 1,\n    \"goals_against\": 0\n}",
+                "form": []
+            }
+        }
+    ]
+}

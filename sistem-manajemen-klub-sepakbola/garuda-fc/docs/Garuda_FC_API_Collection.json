@@ -1,0 +1,342 @@
+{
+  "info": {
+    "_postman_id": "41fe1c73-849e-4452-a686-79f4e8d3cfc9",
+    "name": "Garuda FC - Sistem Manajemen Klub Sepak Bola API",
+    "description": "Collection API untuk Tugas Besar Praktikum PBO A - Sistem Manajemen Klub Sepak Bola (Garuda FC). Kompatibel dengan Thunder Client dan Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET Info Klub",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/club",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "club"
+          ]
+        },
+        "description": "Menampilkan informasi klub Garuda FC, pelatih, kapasitas skuad, jumlah pemain saat ini, dan total gaji (payroll)."
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET Daftar Semua Pemain",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/players",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "players"
+          ]
+        },
+        "description": "Menampilkan seluruh daftar pemain yang terdaftar di skuad Garuda FC."
+      },
+      "response": []
+    },
+    {
+      "name": "3. GET Detail Pemain (ID 1)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/players/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "players",
+            "1"
+          ]
+        },
+        "description": "Menampilkan detail satu pemain berdasarkan ID (contoh: ID 1 - Rizky Pratama)."
+      },
+      "response": []
+    },
+    {
+      "name": "4. POST Daftar Pemain Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/players",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "players"
+          ]
+        },
+        "description": "Mendaftarkan pemain baru ke skuad Garuda FC. Posisi valid: GK, DF, MF, FW. Nomor punggung harus unik (belum dipakai).",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Raka Wijaya\",\n  \"age\": 21,\n  \"position\": \"FW\",\n  \"shirt_number\": 7,\n  \"base_salary\": 9500000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. GET Daftar Semua Pertandingan",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/matches",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "matches"
+          ]
+        },
+        "description": "Menampilkan seluruh jadwal dan hasil pertandingan Garuda FC."
+      },
+      "response": []
+    },
+    {
+      "name": "6. POST Jadwalkan Pertandingan Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/matches",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "matches"
+          ]
+        },
+        "description": "Menambahkan jadwal pertandingan baru dengan format tanggal YYYY-MM-DD.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"opponent\": \"Rajawali Nusantara FC\",\n  \"match_date\": \"2026-12-27\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. PUT Input Hasil Pertandingan (ID 3)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/matches/3/result",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "matches",
+            "3",
+            "result"
+          ]
+        },
+        "description": "Memasukkan skor akhir untuk pertandingan ID 3 (Bintang Timur FC) yang belum selesai.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goals_for\": 3,\n  \"goals_against\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. GET Pemain Tidak Ada (Test PlayerNotFoundException)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/players/999",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "players",
+            "999"
+          ]
+        },
+        "description": "Menguji Custom Exception PlayerNotFoundException saat mengakses ID pemain yang tidak terdaftar."
+      },
+      "response": []
+    },
+    {
+      "name": "9. PUT Skor Negatif (Test InvalidMatchResultException)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/matches/4/result",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "matches",
+            "4",
+            "result"
+          ]
+        },
+        "description": "Menguji Custom Exception InvalidMatchResultException dengan mengirim skor negatif pada pertandingan ID 4.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goals_for\": -1,\n  \"goals_against\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ]
+}
