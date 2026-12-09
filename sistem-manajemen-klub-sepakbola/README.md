@@ -177,13 +177,13 @@ Semua request memakai header `Accept: application/json`. Untuk method `POST` dan
 
 ## ERD
 
-![ERD](docs/diagram/erd.png)
+![ERD](garuda-fc/docs/diagram/erd.png)
 
 ---
 
 ## Class Diagram
 
-
+![DIAGRAM](garuda-fc/docs/uml/image.png)
 ---
 
 ## Tim Pengembang
