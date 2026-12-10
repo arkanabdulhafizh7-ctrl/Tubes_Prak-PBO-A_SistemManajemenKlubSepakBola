@@ -1,0 +1,287 @@
+{
+    "info": {
+        "_postman_id": "4df3be00-a8d4-4f33-816c-193b6f05f4cc",
+        "name": "Garuda FC - Sistem Manajemen Klub Sepak Bola API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "description": "Collection API untuk Tugas Besar Praktikum PBO A - Sistem Manajemen Klub Sepak Bola (Garuda FC). Kompatibel dengan Thunder Client dan Postman."
+    },
+    "item": [
+        {
+            "name": "1. GET Info Klub",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{base_url}}/api/club",
+                    "path": [
+                        "api",
+                        "club"
+                    ],
+                    "host": [
+                        "{{base_url}}"
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "2. GET Daftar Semua Pemain",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{base_url}}/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "host": [
+                        "{{base_url}}"
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "3. GET Detail Pemain (ID 1)",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{base_url}}/api/players/1",
+                    "path": [
+                        "api",
+                        "players",
+                        "1"
+                    ],
+                    "host": [
+                        "{{base_url}}"
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "4. POST Daftar Pemain Baru",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "{{base_url}}/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "host": [
+                        "{{base_url}}"
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"name\": \"loki\",\n  \"age\": 25,\n  \"position\": \"GK\",\n  \"shirt_number\": 77,\n  \"base_salary\": 95000000\n}"
+                }
+            }
+        },
+        {
+            "name": "5. GET Daftar Semua Pertandingan",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{base_url}}/api/matches",
+                    "path": [
+                        "api",
+                        "matches"
+                    ],
+                    "host": [
+                        "{{base_url}}"
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "6. POST Jadwalkan Pertandingan Baru",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://127.0.0.1:8000/api/matches",
+                    "path": [
+                        "api",
+                        "matches"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000"
+                },
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"opponent\": \"Persija\",\n  \"match_date\": \"2026-12-12\"\n}"
+                }
+            }
+        },
+        {
+            "name": "7. PUT Input Hasil Pertandingan (ID 3)",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "{{base_url}}/api/matches/{{id}}/result",
+                    "path": [
+                        "api",
+                        "matches",
+                        "{{id}}",
+                        "result"
+                    ],
+                    "host": [
+                        "{{base_url}}"
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"goals_for\": 1,\n  \"goals_against\": 1\n}"
+                }
+            }
+        },
+        {
+            "name": "8. GET Pemain Tidak Ada (Test PlayerNotFoundException)",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{base_url}}/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "host": [
+                        "{{base_url}}"
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "9. PUT Skor Negatif (Test InvalidMatchResultException)",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "{{base_url}}/api/matches/{{id}}/result",
+                    "path": [
+                        "api",
+                        "matches",
+                        "{{id}}",
+                        "result"
+                    ],
+                    "host": [
+                        "{{base_url}}"
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"goals_for\": 1,\n  \"goals_against\": 2\n}"
+                }
+            }
+        },
+        {
+            "name": "DELETE Pemain",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "{{base_url}}/api/players/11",
+                    "path": [
+                        "api",
+                        "players",
+                        "11"
+                    ],
+                    "host": [
+                        "{{base_url}}"
+                    ]
+                }
+            }
+        }
+    ]
+}

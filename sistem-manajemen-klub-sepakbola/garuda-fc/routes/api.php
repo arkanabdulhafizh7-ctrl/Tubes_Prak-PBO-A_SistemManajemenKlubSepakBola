@@ -10,6 +10,7 @@ Route::get('/club', [ClubController::class, 'show']);
 Route::get('/players', [PlayerController::class, 'index']);
 Route::post('/players', [PlayerController::class, 'store']);
 Route::get('/players/{id}', [PlayerController::class, 'show'])->whereNumber('id');
+Route::delete('/players/{id}', [PlayerController::class, 'destroy'])->whereNumber('id');
 
 Route::get('/matches', [MatchController::class, 'index']);
 Route::post('/matches', [MatchController::class, 'store']);

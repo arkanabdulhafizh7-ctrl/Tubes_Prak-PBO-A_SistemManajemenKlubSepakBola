@@ -32,6 +32,17 @@ class InMemoryPlayerRepository implements PlayerRepositoryInterface
         return $saved;
     }
 
+    public function delete(int $id): bool
+    {
+        if (!isset($this->players[$id])) {
+            return false;
+        }
+
+        unset($this->players[$id]);
+
+        return true;
+    }
+
     public function count(): int
     {
         return count($this->players);

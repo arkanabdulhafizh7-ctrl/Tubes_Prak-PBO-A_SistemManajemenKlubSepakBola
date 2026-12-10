@@ -45,6 +45,12 @@ class PlayerService
         return $this->players->save(new Player($name, $age, $position, $shirtNumber, $baseSalary));
     }
 
+    public function delete(int $id): void
+    {
+        $this->get($id);
+        $this->players->delete($id);
+    }
+
     /** Total gaji bulanan: semua pemain + pelatih. */
     public function totalPayroll(): float
     {

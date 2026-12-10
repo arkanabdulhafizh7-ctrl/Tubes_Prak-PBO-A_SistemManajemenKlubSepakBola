@@ -38,6 +38,17 @@ class EloquentPlayerRepository implements PlayerRepositoryInterface
         return $this->toDomain($record);
     }
 
+    public function delete(int $id): bool
+    {
+        $record = PlayerRecord::find($id);
+
+        if (!$record) {
+            return false;
+        }
+
+        return (bool) $record->delete();
+    }
+
     public function count(): int
     {
         return PlayerRecord::count();

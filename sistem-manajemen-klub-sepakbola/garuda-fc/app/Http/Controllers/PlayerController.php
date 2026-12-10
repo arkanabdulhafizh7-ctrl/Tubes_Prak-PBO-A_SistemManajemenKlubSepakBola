@@ -47,4 +47,13 @@ class PlayerController extends Controller
 
         return response()->json(['data' => $player->toArray()], 201);
     }
+
+    public function destroy(int $id): JsonResponse
+    {
+        $this->service->delete($id);
+
+        return response()->json([
+            'message' => 'Pemain berhasil dihapus.',
+        ]);
+    }
 }

@@ -15,5 +15,7 @@ interface PlayerRepositoryInterface
 
     public function save(Player $player): Player;
 
+    public function delete(int $id): bool;
+
     public function count(): int;
 }

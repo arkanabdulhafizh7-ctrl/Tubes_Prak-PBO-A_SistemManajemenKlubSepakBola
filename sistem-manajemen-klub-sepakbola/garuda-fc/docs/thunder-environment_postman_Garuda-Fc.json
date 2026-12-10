@@ -1,0 +1,14 @@
+{
+    "name": "Garuda-Fc",
+    "id": "663953c6-ca11-4268-bb3d-1f0cbb3c278a",
+    "_postman_variable_scope": "environment",
+    "_postman_exported_at": "2026-12-10T07:43:47.699Z",
+    "_postman_exported_using": "Thunder Client",
+    "values": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000",
+            "enabled": true
+        }
+    ]
+}
